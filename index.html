@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sigidrigi — The Fijian Songbook</title>
+  <meta name="description" content="Browse 199+ Fijian sigidrigi song lyrics. Sing along with auto-scrolling Sing Mode. Works offline. For Fiji and the diaspora." />
+  <meta property="og:title" content="Sigidrigi — The Fijian Songbook" />
+  <meta property="og:description" content="The living archive of Fijian sigidrigi music. Lyrics, Sing Mode, offline. $5 FJD/month." />
+  <meta property="og:image" content="https://sigidrigi.vercel.app/og.png" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0A0A0A;
+      --bg1: #111111;
+      --bg2: #1a1a1a;
+      --accent: #00E5A0;
+      --accent-dark: #00b87d;
+      --gold: #FFB800;
+      --text: #F0F0F0;
+      --text2: #888;
+      --text3: #555;
+      --border: rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .playfair { font-family: 'Playfair Display', serif; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 32px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: var(--text); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent); color: #000; font-weight: 700; font-size: 14px;
+      padding: 10px 22px; border-radius: 999px; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(0,229,160,0.08) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,229,160,0.12); border: 1px solid rgba(0,229,160,0.25);
+      color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 28px;
+      position: relative; z-index: 1;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 9vw, 96px);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      position: relative; z-index: 1;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero p {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: var(--text2);
+      max-width: 540px;
+      margin: 0 auto 44px;
+      position: relative; z-index: 1;
+    }
+    .hero-buttons {
+      display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+      position: relative; z-index: 1;
+    }
+    .btn-primary {
+      background: var(--accent); color: #000;
+      font-weight: 700; font-size: 16px;
+      padding: 16px 36px; border-radius: 999px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+      box-shadow: 0 12px 40px rgba(0,229,160,0.3);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 50px rgba(0,229,160,0.4); }
+    .btn-secondary {
+      background: var(--bg2); color: var(--text);
+      font-weight: 600; font-size: 15px;
+      padding: 15px 30px; border-radius: 999px;
+      text-decoration: none; border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.2); }
+    .btn-store {
+      background: var(--bg2); color: var(--text2);
+      font-weight: 600; font-size: 14px;
+      padding: 14px 26px; border-radius: 999px;
+      text-decoration: none; border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 8px;
+      opacity: 0.6;
+    }
+    .btn-store small { display: block; font-size: 10px; font-weight: 400; color: var(--text3); }
+
+    .hero-sub {
+      margin-top: 52px; color: var(--text3); font-size: 13px;
+      position: relative; z-index: 1;
+    }
+    .hero-sub strong { color: var(--text2); }
+
+    /* ── MOCKUP ── */
+    .mockup-section {
+      padding: 40px 24px 80px;
+      display: flex; justify-content: center;
+    }
+    .phone-wrap {
+      width: 280px;
+      background: var(--bg1);
+      border-radius: 44px;
+      border: 2px solid rgba(255,255,255,0.1);
+      padding: 24px 16px;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,229,160,0.08);
+      position: relative;
+    }
+    .phone-notch {
+      width: 80px; height: 20px;
+      background: #000;
+      border-radius: 0 0 14px 14px;
+      margin: 0 auto 20px;
+    }
+    .phone-song-card {
+      background: linear-gradient(150deg, #0c2b22, #0A0A0A);
+      border: 1px solid rgba(0,229,160,0.2);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .phone-song-card .badge {
+      font-size: 8px; font-weight: 700; letter-spacing: 0.1em;
+      background: rgba(0,229,160,0.15); color: var(--accent);
+      padding: 3px 7px; border-radius: 999px; display: inline-block; margin-bottom: 10px;
+    }
+    .phone-song-card h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 800; line-height: 1.1; margin-bottom: 4px; }
+    .phone-song-card p { font-size: 10px; color: var(--text2); margin-bottom: 14px; }
+    .phone-play {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .phone-play svg { margin-left: 3px; }
+    .phone-list-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid var(--border);
+    }
+    .phone-list-item .avatar {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--bg2); display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--accent);
+      flex-shrink: 0;
+    }
+    .phone-list-item .info { flex: 1; }
+    .phone-list-item .info p { font-size: 12px; font-weight: 600; }
+    .phone-list-item .info span { font-size: 10px; color: var(--text2); }
+
+    /* ── FEATURES ── */
+    .features {
+      padding: 80px 24px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 12px;
+      text-align: center;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+      text-align: center; margin-bottom: 16px;
+    }
+    .section-sub {
+      text-align: center; color: var(--text2); font-size: 16px;
+      max-width: 520px; margin: 0 auto 60px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--bg1);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover { border-color: rgba(0,229,160,0.2); transform: translateY(-3px); }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: rgba(0,229,160,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 18px;
+    }
+    .feature-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: var(--text2); line-height: 1.65; }
+
+    /* ── SING MODE ── */
+    .singmode {
+      padding: 80px 24px;
+      background: linear-gradient(180deg, transparent, rgba(0,229,160,0.04), transparent);
+    }
+    .singmode-inner {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .singmode-screen {
+      background: #000;
+      border-radius: 32px;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 36px 28px;
+      position: relative; overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      min-height: 360px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .singmode-screen::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(0,229,160,0.06), transparent 70%);
+    }
+    .singmode-line {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; line-height: 1.9;
+      color: rgba(255,255,255,0.3);
+      position: relative;
+    }
+    .singmode-line.active { color: rgba(255,255,255,0.95); font-size: 26px; }
+    .singmode-line.chorus { color: var(--accent); }
+    .singmode-progress {
+      position: absolute; bottom: 28px; left: 28px; right: 28px;
+      height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px;
+    }
+    .singmode-progress-bar {
+      height: 100%; width: 38%; background: var(--accent); border-radius: 2px;
+    }
+    .singmode-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px,4vw,40px); font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+    .singmode-text p { color: var(--text2); font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
+    .pill {
+      display: inline-block; background: rgba(0,229,160,0.12); color: var(--accent);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+      padding: 5px 12px; border-radius: 999px; margin-right: 8px; margin-bottom: 8px;
+    }
+
+    /* ── PRICING ── */
+    .pricing {
+      padding: 80px 24px;
+      max-width: 700px; margin: 0 auto;
+      text-align: center;
+    }
+    .price-card {
+      background: var(--bg1);
+      border: 1px solid rgba(255,184,0,0.25);
+      border-radius: 28px;
+      padding: 44px 36px;
+      margin-top: 44px;
+      position: relative; overflow: hidden;
+    }
+    .price-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), #ffcc55);
+    }
+    .price-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px; font-weight: 900; line-height: 1;
+      color: var(--gold); margin-bottom: 4px;
+    }
+    .price-amount sup { font-size: 32px; vertical-align: super; }
+    .price-amount sub { font-size: 22px; color: var(--text2); vertical-align: baseline; }
+    .price-desc { color: var(--text2); font-size: 15px; margin-bottom: 32px; }
+    .price-features { list-style: none; margin-bottom: 36px; text-align: left; }
+    .price-features li {
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+      font-size: 15px; display: flex; align-items: center; gap: 12px;
+    }
+    .price-features li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .price-note { font-size: 12px; color: var(--text3); margin-top: 16px; }
+
+    /* ── DIASPORA ── */
+    .diaspora {
+      padding: 80px 24px;
+      max-width: 800px; margin: 0 auto; text-align: center;
+    }
+    .diaspora-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 4vw, 36px);
+      font-style: italic; line-height: 1.5;
+      color: var(--text2); margin-bottom: 24px;
+    }
+    .diaspora-quote em { color: var(--text); font-style: normal; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 32px;
+      display: flex; flex-wrap: wrap; gap: 20px;
+      align-items: center; justify-content: space-between;
+      max-width: 1100px; margin: 0 auto;
+    }
+    footer .logo { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 18px; }
+    footer .logo span { color: var(--accent); }
+    footer nav a {
+      color: var(--text2); text-decoration: none; font-size: 13px; margin-left: 20px;
+    }
+    footer nav a:hover { color: var(--text); }
+    footer p { color: var(--text3); font-size: 12px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 14px 20px; }
+      .singmode-inner { grid-template-columns: 1fr; gap: 40px; }
+      .singmode-screen { min-height: 280px; }
+      footer { flex-direction: column; text-align: center; }
+      footer nav a { margin-left: 12px; }
+    }
+
+    /* subtle tapa pattern overlay on hero */
+    .tapa {
+      position: absolute; inset: 0; z-index: 0; opacity: 0.03;
+      background-image: repeating-linear-gradient(0deg, #fff 0px, #fff 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(90deg, #fff 0px, #fff 1px, transparent 1px, transparent 20px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Sigidri<span>gi</span></a>
+    <a href="https://sigidrigi.vercel.app" target="_blank" class="nav-cta">Open App →</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="tapa"></div>
+    <div class="hero-badge">
+      <span>🎵</span> The Fijian Songbook
+    </div>
+    <h1>Sing the songs<br>of <em>home</em></h1>
+    <p>199+ Fijian sigidrigi lyrics — browsable, searchable, and singable with auto-scrolling Sing Mode. For Fiji and the diaspora.</p>
+    <div class="hero-buttons">
+      <a href="https://sigidrigi.vercel.app" target="_blank" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+        Open the App
+      </a>
+      <a href="#features" class="btn-secondary">Learn more</a>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:20px;justify-content:center;flex-wrap:wrap;">
+      <span class="btn-store">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L13.5 2 19 9l-5.5 7L3 12.5 5 9z"/><path d="M13.5 2l5.5 7-5.5 7L8 9z" opacity=".5"/></svg>
+        <span><small>Coming soon</small>Google Play</span>
+      </span>
+      <span class="btn-store">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <span><small>Coming soon</small>App Store</span>
+      </span>
+    </div>
+    <p class="hero-sub">Free to browse · <strong>$5 FJD/month</strong> for full archive access</p>
+  </section>
+
+  <!-- PHONE MOCKUP -->
+  <section class="mockup-section">
+    <div class="phone-wrap">
+      <div class="phone-notch"></div>
+      <div class="phone-song-card">
+        <div class="badge">FEATURED</div>
+        <h3>Isa Lei</h3>
+        <p>Traditional · Farewell songs</p>
+        <div class="phone-play">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#000"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+      </div>
+      <div class="phone-list-item">
+        <div class="avatar">S</div>
+        <div class="info"><p>Seva Kece</p><span>Devotional</span></div>
+      </div>
+      <div class="phone-list-item">
+        <div class="avatar">N</div>
+        <div class="info"><p>Na Niu</p><span>Traditional</span></div>
+      </div>
+      <div class="phone-list-item">
+        <div class="avatar">B</div>
+        <div class="info"><p>Bula Vinaka</p><span>Welcome songs</span></div>
+      </div>
+      <div class="phone-list-item">
+        <div class="avatar">E</div>
+        <div class="info"><p>E Tagi Meda</p><span>Love songs</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <p class="section-label">What's inside</p>
+    <h2 class="section-title">Everything you need<br>to sing along</h2>
+    <p class="section-sub">From kava mats to church halls, Sigidrigi has the songs that matter.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📖</div>
+        <h3>Full Lyrics Archive</h3>
+        <p>199+ songs and growing. Verses, choruses, and composer credits — accurately transcribed from original songbooks.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎤</div>
+        <h3>Sing Mode</h3>
+        <p>Lyrics fill your screen and auto-scroll with the music. BPM-synced so you never lose your place — even without a backing track.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📶</div>
+        <h3>Works Offline</h3>
+        <p>The full catalog is cached on your device. Browse and sing without any internet connection — perfect for remote areas and islands.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Search & Browse</h3>
+        <p>Search by title, artist, or composer. Filter by category — Devotional, Love songs, Traditional, and more.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">❤️</div>
+        <h3>Favourites</h3>
+        <p>Save your most-sung songs to your personal favourites list. Always one tap away on your Account page.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎵</div>
+        <h3>Reference Audio</h3>
+        <p>Every song links to a YouTube reference so you can hear the melody before you sing. Full instrumentals coming soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SING MODE DETAIL -->
+  <section class="singmode">
+    <div class="singmode-inner">
+      <div class="singmode-screen">
+        <p class="singmode-line" style="opacity:0.4">Isa, Isa, ulumada dina</p>
+        <p class="singmode-line active">Nomu lasa e sega ni dua</p>
+        <p class="singmode-line chorus">Cegu mai, cegu mai</p>
+        <p class="singmode-line chorus" style="opacity:0.7">E tiko na neitou loloma</p>
+        <p class="singmode-line" style="opacity:0.3">Isa lei, na noqu rarawa</p>
+        <div class="singmode-progress">
+          <div class="singmode-progress-bar"></div>
+        </div>
+      </div>
+      <div class="singmode-text">
+        <h2>Sing Mode — your personal karaoke</h2>
+        <p>Tap Sing Mode on any song and your screen becomes a karaoke stage. Lyrics auto-scroll, choruses are highlighted, and controls fade away so nothing distracts you.</p>
+        <p>BPM auto-scroll keeps pace with the song. Connect a YouTube instrumental and it syncs to the video timeline.</p>
+        <div>
+          <span class="pill">Auto-scroll</span>
+          <span class="pill">Full screen</span>
+          <span class="pill">YouTube sync</span>
+          <span class="pill">Chorus highlight</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIASPORA -->
+  <section class="diaspora">
+    <p class="section-label">Built for the community</p>
+    <p class="diaspora-quote">"The music of the kava mat, the church, and the gathering — <em>preserved for those who can't be home.</em>"</p>
+    <p style="color:var(--text2);font-size:15px;max-width:500px;margin:0 auto;">Fijians in Australia, New Zealand, and the USA deserve to carry their music with them. Sigidrigi exists so the songs are never forgotten.</p>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="membership">
+    <p class="section-label">Membership</p>
+    <h2 class="section-title">Support Fijian music</h2>
+    <p class="section-sub">Free to browse. A small monthly membership unlocks the full archive and helps us grow.</p>
+    <div class="price-card">
+      <div class="price-amount"><sup>$</sup>5<sub> FJD / mo</sub></div>
+      <p class="price-desc">Less than a roti — keeps the archive alive.</p>
+      <ul class="price-features">
+        <li>Full access to 199+ songs (and growing)</li>
+        <li>Sing Mode on every song</li>
+        <li>Offline access — the full catalog on your device</li>
+        <li>YouTube instrumental backing tracks</li>
+        <li>New songs added weekly</li>
+        <li>Support Fijian cultural preservation</li>
+      </ul>
+      <a href="https://sigidrigi.vercel.app/account" target="_blank" class="btn-primary" style="display:inline-flex;width:100%;justify-content:center;border-radius:14px;">
+        Join the archive
+      </a>
+      <p class="price-note">Pay via MPaisa, MyCash, PayPal, or bank transfer. Manual confirmation — no card required.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div style="border-top:1px solid var(--border);max-width:1100px;margin:0 auto;">
+    <footer>
+      <div>
+        <div class="logo">Sigidri<span>gi</span></div>
+        <p style="margin-top:6px;">The Fijian Songbook · sigidrigilyrics.com</p>
+      </div>
+      <nav>
+        <a href="https://sigidrigi.vercel.app/terms" target="_blank">Terms</a>
+        <a href="https://sigidrigi.vercel.app/privacy" target="_blank">Privacy</a>
+        <a href="https://sigidrigi.vercel.app/copyright" target="_blank">Copyright</a>
+        <a href="mailto:sigidrigilyrics@gmail.com">Contact</a>
+      </nav>
+      <p>© 2026 Sigidrigi. Vinaka vakalevu.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
